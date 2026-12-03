@@ -19,8 +19,13 @@
     "type": "module",
     "devDependencies": {
         "chai": "^5.1.1",
+<<<<<<< HEAD
         "cypress": "^16.2.1",
         "mocha": "^10.7.3"
+=======
+        "cypress": "^16.3.0",
+        "mocha": "^12.0.2"
+>>>>>>> e073c528af6e3d7c0ac6dd65e0a2f85604dbfa81
     },
     "dependencies": {
         "ci": "^2.1.1",
@@ -28,6 +33,10 @@
         "eslint-plugin-cypress": "^2.12.1"
     },
     "allowScripts": {
+<<<<<<< HEAD
         "cypress@16.2.1": true
+=======
+        "cypress": true
+>>>>>>> e073c528af6e3d7c0ac6dd65e0a2f85604dbfa81
     }
 }

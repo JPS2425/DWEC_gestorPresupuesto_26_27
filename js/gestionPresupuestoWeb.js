@@ -168,6 +168,46 @@ document
     .getElementById("anyadirgasto")
     .addEventListener("click", nuevoGastoWeb);
     
+function EditarHandleFormulario() {
+    this.handleEvent = function (event) {
+        const plantillaFormulario = document.getElementById("formulario-template").content.cloneNode(true);
+        const formulario = plantillaFormulario.querySelector("form");
+
+        const botonEditar = event.currentTarget;
+        botonEditar.disabled = true;
+
+        formulario.elements.descripcion.value = this.gasto.descripcion;
+        formulario.elements.valor.value = this.gasto.valor;
+        formulario.elements.fecha.value = new Date(this.gasto.fecha).toISOString().substring(0, 10);
+        formulario.elements.etiquetas.value = this.gasto.etiquetas.join(",");
+
+        const gastoActual = this.gasto;
+
+        formulario.addEventListener("submit", function (e) {
+            e.preventDefault();
+            const form = e.currentTarget;
+
+            gastoActual.actualizarDescripcion(form.elements.descripcion.value);
+            gastoActual.actualizarValor(Number(form.elements.valor.value));
+            gastoActual.actualizarFecha(form.elements.fecha.value);
+
+            gastoActual.borrarEtiquetas(...gastoActual.etiquetas);
+            const etiquetas = form.elements.etiquetas.value.split(",");
+            gastoActual.anyadirEtiquetas(...etiquetas);
+
+            repintar();
+        });
+
+        const botonCancelar = formulario.querySelector("button.cancelar");
+        const manejadorCancelar = new CancelarHandle();
+        manejadorCancelar.formulario = formulario;
+        manejadorCancelar.botonActivar = botonEditar;
+        botonCancelar.addEventListener("click", manejadorCancelar);
+
+        botonEditar.parentElement.append(plantillaFormulario);
+    };
+}
+
 export   { 
     mostrarDatoEnId,
     mostrarGastoWeb,

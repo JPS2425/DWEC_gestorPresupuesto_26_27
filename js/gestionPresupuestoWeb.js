@@ -215,6 +215,42 @@ function CancelarHandle() {
     };
 }
 
+function nuevoGastoWebFormulario() {
+    const plantillaFormulario = document.getElementById("formulario-template").content.cloneNode(true);
+    const formulario = plantillaFormulario.querySelector("form");
+
+    const botonAnyadir = document.getElementById("anyadirgasto-formulario");
+    botonAnyadir.disabled = true;
+
+    formulario.addEventListener("submit", function (event) {
+        event.preventDefault();
+        const form = event.currentTarget;
+
+        const descripcion = form.elements.descripcion.value;
+        const valor = Number(form.elements.valor.value);
+        const fecha = form.elements.fecha.value;
+        const etiquetas = form.elements.etiquetas.value.split(",");
+
+        const gasto = new gestionPresupuesto.CrearGasto(descripcion, valor, fecha, ...etiquetas);
+        gestionPresupuesto.anyadirGasto(gasto);
+
+        repintar();
+        botonAnyadir.disabled = false;
+    });
+
+    const botonCancelar = formulario.querySelector("button.cancelar");
+    const manejadorCancelar = new CancelarHandle();
+    manejadorCancelar.formulario = formulario;
+    manejadorCancelar.botonActivar = botonAnyadir;
+    botonCancelar.addEventListener("click", manejadorCancelar);
+
+    document.getElementById("controlesprincipales").append(plantillaFormulario);
+}
+
+document
+    .getElementById("anyadirgasto-formulario")
+    .addEventListener("click", nuevoGastoWebFormulario);
+
 export   { 
     mostrarDatoEnId,
     mostrarGastoWeb,

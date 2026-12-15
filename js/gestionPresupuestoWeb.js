@@ -208,6 +208,13 @@ function EditarHandleFormulario() {
     };
 }
 
+function CancelarHandle() {
+    this.handleEvent = function () {
+        this.formulario.remove();
+        this.botonActivar.disabled = false;
+    };
+}
+
 export   { 
     mostrarDatoEnId,
     mostrarGastoWeb,
